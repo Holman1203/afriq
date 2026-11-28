@@ -34,61 +34,59 @@ export function Reveal({ children, className = "", delay = 0 }: { children: Reac
 /* ---------- programme explorer ---------- */
 export function ProgrammesHome() {
   const [i, setI] = useState(0);
-  const p = PROGRAMMES[i];
   return (
     <section id="programmes-home" className="phome">
       <div className="wrap section-pad stack-48">
-        <div className="split-head">
+        <div className="phome__head">
           <div className="stack-16">
             <span className="eyebrow">What we do</span>
             <h2 className="h-big">
               Six programmes. <span className="serif-it">One mission.</span>
             </h2>
           </div>
-          <Link href="/programmes" className="text-link">
-            View all programmes →
-          </Link>
+          <div className="phome__side">
+            <p>Integrated humanitarian and development support, from life-saving care today to lasting resilience tomorrow.</p>
+            <Link href="/programmes" className="text-link">
+              View all programmes →
+            </Link>
+          </div>
         </div>
 
-        <div className="phome__grid">
-          <div className="phome__tabs" role="tablist" aria-label="Programmes" aria-orientation="vertical">
-            {PROGRAMMES.map((x, n) => (
-              <button
-                key={x.slug}
-                type="button"
+        <div className="pacc" role="tablist" aria-label="Programmes">
+          {PROGRAMMES.map((p, n) => {
+            const on = n === i;
+            return (
+              <article
+                key={p.slug}
+                className={on ? "pacc__item pacc__item--on" : "pacc__item"}
                 role="tab"
-                aria-selected={n === i}
-                className={n === i ? "phome__tab phome__tab--on" : "phome__tab"}
-                onClick={() => setI(n)}
+                tabIndex={0}
+                aria-selected={on}
                 onMouseEnter={() => setI(n)}
+                onFocus={() => setI(n)}
+                onClick={() => setI(n)}
               >
-                <span className="phome__num">{String(n + 1).padStart(2, "0")}</span>
-                <span className="phome__name">{x.name}</span>
-                <span className="phome__arrow" aria-hidden="true">
-                  →
+                <img src={`/assets/${p.img}`} alt="" style={{ objectPosition: p.pos }} loading="lazy" />
+                <span className="pacc__shade" />
+                <span className="pacc__num">{String(n + 1).padStart(2, "0")}</span>
+                <span className="pacc__rail" aria-hidden="true">
+                  {p.name}
                 </span>
-              </button>
-            ))}
-          </div>
-
-          <article className="phome__panel" key={p.slug} role="tabpanel">
-            <div className="phome__media">
-              <img src={`/assets/${p.img}`} alt="" style={{ objectPosition: p.pos }} />
-              <span className="phome__badge">{p.name}</span>
-            </div>
-            <div className="phome__body">
-              <h3 className="phome__title">{p.lede}</h3>
-              <p>{p.intro}</p>
-              <ul className="prog-card__items">
-                {p.items.map((it) => (
-                  <li key={it}>{it}</li>
-                ))}
-              </ul>
-              <Link href={`/programmes/${p.slug}`} className="btn-dark phome__more">
-                Explore {p.name} →
-              </Link>
-            </div>
-          </article>
+                <div className="pacc__body">
+                  <h3 className="pacc__name">{p.name}</h3>
+                  <p className="pacc__lede">{p.lede}</p>
+                  <ul className="pacc__chips">
+                    {p.items.slice(0, 3).map((it) => (
+                      <li key={it}>{it}</li>
+                    ))}
+                  </ul>
+                  <Link href={`/programmes/${p.slug}`} className="pacc__more" tabIndex={on ? 0 : -1}>
+                    Explore {p.name} <span aria-hidden="true">→</span>
+                  </Link>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>
