@@ -72,17 +72,53 @@ export function AboutIntro({ withLink = false }: { withLink?: boolean }) {
   );
 }
 
-export function ValuesMarquee() {
+const VALUE_DETAILS: Record<string, { text: string; icon: React.ReactNode }> = {
+  Humanity: {
+    text: "Every person deserves dignity and care, especially in a crisis.",
+    icon: <path d="M12 21s-7-4.4-9.3-9A5.2 5.2 0 0 1 12 6.6 5.2 5.2 0 0 1 21.3 12c-2.3 4.6-9.3 9-9.3 9Z" />,
+  },
+  Integrity: {
+    text: "We act honestly and do the right thing, even when no one is watching.",
+    icon: <path d="M12 3 4 6v6c0 4.5 3.4 7.8 8 9 4.6-1.2 8-4.5 8-9V6l-8-3Zm-3 9 2.2 2.2L15.5 10" />,
+  },
+  Accountability: {
+    text: "We answer to the communities we serve, our partners and our donors.",
+    icon: <path d="M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9" />,
+  },
+  Teamwork: {
+    text: "Lasting change comes from working side by side with communities and partners.",
+    icon: <path d="M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20M10 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Zm10 9v-1.5a3.5 3.5 0 0 0-2.5-3.3M15.5 4.2a3.5 3.5 0 0 1 0 6.6" />,
+  },
+  Dedication: {
+    text: "We stay committed to the people we serve, long after the emergency headlines fade.",
+    icon: <path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3Z" />,
+  },
+};
+
+export function CoreValues() {
   return (
-    <section aria-label="Core values" className="marquee">
-      <div className="marquee__track">
-        {[0, 1].flatMap((copy) =>
-          VALUES.map((v) => (
-            <span key={`${copy}-${v}`} className="marquee__item" aria-hidden={copy === 1}>
-              {v}
-            </span>
-          )),
-        )}
+    <section id="values" className="values" aria-labelledby="values-title">
+      <div className="wrap section-pad">
+        <div className="values__head">
+          <span className="eyebrow">What guides us</span>
+          <h2 id="values-title" className="values__title">
+            Our core <span className="serif-it">values</span>
+          </h2>
+        </div>
+        <ul className="values__grid">
+          {VALUES.map((v, i) => (
+            <li key={v} className="value-card">
+              <span className="value-card__num">{String(i + 1).padStart(2, "0")}</span>
+              <span className="value-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                  {VALUE_DETAILS[v]?.icon}
+                </svg>
+              </span>
+              <h3 className="value-card__name">{v}</h3>
+              <p className="value-card__text">{VALUE_DETAILS[v]?.text}</p>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
