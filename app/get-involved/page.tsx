@@ -26,7 +26,7 @@ export default async function GetInvolvedPage({ searchParams }: { searchParams: 
           </>
         }
         lede="Whether you give your time, your expertise or your support, you help vulnerable families recover and rebuild."
-        img="field/volunteers-team.jpg"
+        img="field/team-group-3.jpg"
         pos="50% 45%"
         crumbs={[{ label: "Get involved" }]}
       />

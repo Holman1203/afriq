@@ -1,10 +1,9 @@
 export const SLIDES = [
   { img: "field/team-group.jpg", alt: "AHDAI staff and community volunteers standing together after a clean-up exercise", label: "Our team & volunteers", pos: "50% 62%" },
   { img: "field/cleanup-sweeping.jpg", alt: "Women in orange vests sweeping waste from open ground", label: "Community clean-up", pos: "50% 60%" },
-  { img: "children-smiles.jpg", alt: "Smiling children waving", label: "Communities we stand with", pos: "50% 35%" },
-  { img: "women-community.jpg", alt: "Women and children from a community raising their hands and smiling", label: "Community health & resilience", pos: "50% 40%" },
-  { img: "clean-water.jpg", alt: "Child drinking from a tap at sunset", label: "WASH — safe water", pos: "50% 40%" },
-  { img: "children-hands.jpg", alt: "Children joining hands", label: "Child protection", pos: "50% 30%" },
+  { img: "children/nursery-classroom.jpg", alt: "Young pupils in a nursery classroom in Yobe State", label: "Education for every child", pos: "50% 45%" },
+  { img: "children/children-playing.jpg", alt: "Children playing together under trees in Potiskum, Yobe State", label: "Communities we stand with", pos: "50% 60%" },
+  { img: "children/children-yellow.jpg", alt: "Children in matching yellow outfits playing outdoors in Yobe State", label: "Child protection", pos: "50% 40%" },
 ];
 
 export const FIELD_PHOTOS = [
@@ -12,7 +11,6 @@ export const FIELD_PHOTOS = [
   { img: "field/cleanup-sweeping.jpg", alt: "Women in orange vests sweeping waste from open ground" },
   { img: "field/volunteer-rake.jpg", alt: "Volunteer in an AHDAI vest raking rubbish from grassland" },
   { img: "field/cleanup-street.jpg", alt: "Women clearing litter along a town street" },
-  { img: "field/volunteers-vests.jpg", alt: "AHDAI volunteers in vests supervising a clean-up" },
   { img: "field/cleanup-waste.jpg", alt: "Volunteers clearing a pile of plastic waste" },
 ];
 
@@ -66,7 +64,7 @@ export const PROGRAMMES: Programme[] = [
       { title: "Micronutrient supplementation", text: "Provision of essential vitamins and minerals to vulnerable children and women." },
       { title: "Community-based Tom Brown approach", text: "Locally made, nutrient-rich supplementary food prepared with community members to prevent malnutrition." },
     ],
-    img: "children-smiles.jpg",
+    img: "children/children-playing.jpg",
     pos: "50% 40%",
   },
   {
@@ -96,7 +94,7 @@ export const PROGRAMMES: Programme[] = [
       { title: "Case management & family reunification", text: "Individual support for children at risk, including tracing and reunifying separated children with their families." },
       { title: "Community advocacy", text: "Working with community leaders and families to prevent harm and strengthen protection for children." },
     ],
-    img: "children-hands.jpg",
+    img: "children/children-yellow.jpg",
     pos: "50% 30%",
   },
   {
@@ -110,7 +108,7 @@ export const PROGRAMMES: Programme[] = [
       { title: "Learning materials", text: "Provision of books, stationery and teaching materials to learners and schools." },
       { title: "Educator capacity building", text: "Training and support for teachers and facilitators working in emergency settings." },
     ],
-    img: "classroom.jpg",
+    img: "children/nursery-classroom.jpg",
     pos: "50% 60%",
   },
   {
@@ -175,9 +173,9 @@ export type Way = {
 };
 
 export const WAYS: Way[] = [
-  { key: "volunteer", title: "Volunteer", img: "field/volunteers-vests.jpg", pos: "60% 40%", text: "Offer your time and skills in the field or remotely." },
+  { key: "volunteer", title: "Volunteer", img: "field/volunteer-rake.jpg", pos: "40% 45%", text: "Offer your time and skills in the field or remotely." },
   { key: "partner", title: "Partner", img: "women-community.jpg", pos: "50% 40%", text: "Collaborate on programmes as a government, institutional, NGO or community partner.", heading: "Partner with AHDAI", body: "We work with government agencies, international institutions, NGOs and community-based organisations to deliver integrated humanitarian and development programmes.", cta: "Email our programme team", ctaHref: "mailto:head.program@afriqhdai.org" },
-  { key: "sponsor", title: "Sponsor a programme", img: "classroom.jpg", pos: "50% 55%", text: "Fund a specific sector or activity.", heading: "Sponsor a programme", body: "Support a specific sector such as Health, Nutrition, WASH, Child Protection, Education or Food Security & Livelihoods.", cta: "Discuss sponsorship", ctaHref: "mailto:head.program@afriqhdai.org" },
+  { key: "sponsor", title: "Sponsor a programme", img: "children/nursery-classroom.jpg", pos: "50% 55%", text: "Fund a specific sector or activity.", heading: "Sponsor a programme", body: "Support a specific sector such as Health, Nutrition, WASH, Child Protection, Education or Food Security & Livelihoods.", cta: "Discuss sponsorship", ctaHref: "mailto:head.program@afriqhdai.org" },
   { key: "inkind", title: "Technical & in-kind", img: "tree-planting.jpg", pos: "50% 45%", text: "Provide expertise, supplies or services.", heading: "Technical & in-kind support", body: "Share expertise, equipment, supplies or services that strengthen our work in the field.", cta: "Offer support", ctaHref: "mailto:afriqhumanitarian@gmail.com" },
   { key: "donate", title: "Donate", img: "clean-water.jpg", pos: "50% 40%", text: "Every contribution helps vulnerable families recover and rebuild.", heading: "Donations", body: "Verified donation details will be published here once approved by AHDAI. In the meantime, please contact us to discuss how you can give.", cta: "Contact us to give", ctaHref: "/contact" },
 ];
@@ -230,7 +228,7 @@ export const VALUE_DETAILS = [
 export const REGION_DETAILS: { key: RegionKey; name: string; states: string[]; img: string; pos: string }[] = [
   { key: "NE", name: "North-East", states: ["Borno", "Adamawa", "Yobe"], img: "field/team-group.jpg", pos: "50% 65%" },
   { key: "NW", name: "North-West", states: ["Zamfara", "Katsina", "Sokoto"], img: "tree-planting.jpg", pos: "50% 45%" },
-  { key: "NC", name: "North-Central", states: ["Benue", "Plateau (Jos)"], img: "classroom.jpg", pos: "50% 55%" },
+  { key: "NC", name: "North-Central", states: ["Benue", "Plateau (Jos)"], img: "children/nursery-classroom.jpg", pos: "50% 55%" },
 ];
 
 export const ORG = {

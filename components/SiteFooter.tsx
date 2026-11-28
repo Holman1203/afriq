@@ -31,7 +31,13 @@ export default function SiteFooter() {
           AFRIQ<span className="dot">.</span>
         </div>
         <div className="footer__bottom">
-          <span>© 2026 AHDAI</span>
+          <span>
+            © 2026 AHDAI · Child photos from Yobe State by Jalamcy2023 and Hajjare via{" "}
+            <a href="https://commons.wikimedia.org/wiki/File:Nursery_one_pupils.jpg" target="_blank" rel="noopener noreferrer">
+              Wikimedia Commons
+            </a>{" "}
+            (CC BY-SA 4.0)
+          </span>
           <span>Building Resilience community, Transforming Lives…</span>
         </div>
       </div>

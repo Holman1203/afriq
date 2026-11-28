@@ -21,7 +21,7 @@ export default function ProgrammesPage() {
           </>
         }
         lede="Integrated humanitarian and development interventions that meet urgent needs and build resilience for the long term."
-        img="children-smiles.jpg"
+        img="children/children-playing.jpg"
         pos="50% 35%"
         crumbs={[{ label: "Programmes" }]}
       />
