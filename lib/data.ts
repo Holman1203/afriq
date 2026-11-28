@@ -130,29 +130,20 @@ export const PROGRAMMES: Programme[] = [
 
 export type RegionKey = "NE" | "NW" | "NC";
 
-// Stylised tile cartogram of Northern Nigeria
-export const TILES: { abbr: string; name: string; col: number; row: number; region: RegionKey | null }[] = [
-  { abbr: "SO", name: "Sokoto", col: 2, row: 1, region: "NW" },
-  { abbr: "KT", name: "Katsina", col: 3, row: 1, region: "NW" },
-  { abbr: "KN", name: "Kano", col: 4, row: 1, region: null },
-  { abbr: "JI", name: "Jigawa", col: 5, row: 1, region: null },
-  { abbr: "YO", name: "Yobe", col: 6, row: 1, region: "NE" },
-  { abbr: "BO", name: "Borno", col: 7, row: 1, region: "NE" },
-  { abbr: "KE", name: "Kebbi", col: 1, row: 2, region: null },
-  { abbr: "ZA", name: "Zamfara", col: 2, row: 2, region: "NW" },
-  { abbr: "KD", name: "Kaduna", col: 3, row: 2, region: null },
-  { abbr: "BA", name: "Bauchi", col: 5, row: 2, region: null },
-  { abbr: "GO", name: "Gombe", col: 6, row: 2, region: null },
-  { abbr: "AD", name: "Adamawa", col: 7, row: 2, region: "NE" },
-  { abbr: "NI", name: "Niger", col: 2, row: 3, region: null },
-  { abbr: "FC", name: "FCT Abuja", col: 3, row: 3, region: null },
-  { abbr: "NA", name: "Nasarawa", col: 4, row: 3, region: null },
-  { abbr: "PL", name: "Plateau (Jos)", col: 5, row: 3, region: "NC" },
-  { abbr: "TA", name: "Taraba", col: 6, row: 3, region: null },
-  { abbr: "KW", name: "Kwara", col: 1, row: 4, region: null },
-  { abbr: "KO", name: "Kogi", col: 3, row: 4, region: null },
-  { abbr: "BE", name: "Benue", col: 4, row: 4, region: "NC" },
+// States where AHDAI operates (names match the map data in lib/nigeria-map.ts).
+export const OPERATING_STATES: { name: string; label: string; region: RegionKey; lon?: number; lat?: number }[] = [
+  { name: "Borno", label: "Borno", region: "NE", lon: 13.6, lat: 12.65 },
+  { name: "Adamawa", label: "Adamawa", region: "NE" },
+  { name: "Yobe", label: "Yobe", region: "NE" },
+  { name: "Zamfara", label: "Zamfara", region: "NW" },
+  { name: "Katsina", label: "Katsina", region: "NW" },
+  { name: "Sokoto", label: "Sokoto", region: "NW" },
+  { name: "Benue", label: "Benue", region: "NC" },
+  { name: "Plateau", label: "Plateau (Jos)", region: "NC", lon: 8.89, lat: 9.92 },
 ];
+
+// Head office
+export const HQ = { name: "Maiduguri, Borno State", lon: 13.157, lat: 11.846 };
 
 export const REGIONS: { key: RegionKey; name: string; states: string }[] = [
   { key: "NE", name: "North-East", states: "Borno · Adamawa · Yobe" },

@@ -267,21 +267,25 @@ main { flex: 1; }
   background: #fff; border-radius: 28px; padding: clamp(20px, 3vw, 36px); display: flex; flex-direction: column; gap: 18px;
   box-shadow: 0 1px 0 var(--line), 0 40px 80px -50px rgba(10, 46, 28, 0.35);
 }
-.tile-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); grid-template-rows: repeat(4, auto); gap: 6px; }
-.tile {
-  aspect-ratio: 1; border-radius: 10px; display: flex; flex-direction: column; justify-content: space-between;
-  padding: 6px 7px; position: relative; transition: background 0.3s, color 0.3s;
-  font-size: clamp(9px, 1vw, 12px); font-weight: 700; letter-spacing: 0.02em;
-  background: #f1ece1; color: #a79f8c;
-}
-.tile--op { background: #cfe0d3; color: var(--forest); }
-.tile--lit { background: var(--forest); color: var(--cream); }
-.hq { position: absolute; right: 8px; bottom: 8px; width: 10px; height: 10px; }
-.hq__pulse { position: absolute; inset: 0; border-radius: 50%; background: var(--amber); animation: pulse 1.8s ease-out infinite; }
-.hq__dot { position: absolute; inset: 0; border-radius: 50%; background: var(--amber); border: 2px solid #fff; }
+.ngmap { width: 100%; height: auto; display: block; }
+.ngmap__state { fill: #eee8da; stroke: #fff; stroke-width: 1.4; stroke-linejoin: round; transition: fill 0.3s; }
+.ngmap__state--op { fill: #cfe0d3; }
+.ngmap__state--lit { fill: var(--forest); }
+.ngmap__state--lit:hover { fill: #14703a; }
+.ngpin { transition: opacity 0.3s; pointer-events: none; }
+.ngpin__body { fill: var(--amber); stroke: #fff; stroke-width: 1.6; filter: drop-shadow(0 3px 3px rgba(10, 46, 28, 0.35)); }
+.ngpin__eye { fill: #fff; }
+.ngpin__pulse { fill: var(--amber); transform-box: fill-box; transform-origin: center; animation: pulse 1.9s ease-out infinite; }
+.ngpin__pulse--hq { fill: #fff; opacity: 0.8; animation-duration: 1.5s; }
+.ngpin__hqdot { fill: var(--amber); stroke: #fff; stroke-width: 3; }
+.ngpin--hq { opacity: 1 !important; }
+.ngpin__label { font-family: var(--display); font-weight: 600; font-size: 12.5px; fill: var(--ink); paint-order: stroke; stroke: #fff; stroke-width: 3.5px; stroke-linejoin: round; }
+.ngpin__label--hq { font-size: 13px; fill: var(--ink); }
+@media (prefers-reduced-motion: reduce) { .ngpin__pulse { animation: none; opacity: 0.35; } }
 .legend { display: flex; flex-wrap: wrap; gap: 16px; font-size: 13px; color: var(--muted); }
 .legend__item { display: flex; align-items: center; gap: 8px; }
 .legend__swatch { width: 12px; height: 12px; border-radius: 3px; background: var(--forest); }
+.legend__pin { width: 10px; height: 10px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: var(--amber); }
 .legend__hq { width: 10px; height: 10px; border-radius: 50%; background: var(--amber); }
 .legend__note { margin-left: auto; font-style: italic; }
 

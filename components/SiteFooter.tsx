@@ -36,7 +36,11 @@ export default function SiteFooter() {
             <a href="https://commons.wikimedia.org/wiki/File:Nursery_one_pupils.jpg" target="_blank" rel="noopener noreferrer">
               Wikimedia Commons
             </a>{" "}
-            (CC BY-SA 4.0)
+            (CC BY-SA 4.0) · Map data:{" "}
+            <a href="https://www.geoboundaries.org" target="_blank" rel="noopener noreferrer">
+              geoBoundaries
+            </a>{" "}
+            (CC BY 4.0)
           </span>
           <span>Building Resilience community, Transforming Lives…</span>
         </div>
