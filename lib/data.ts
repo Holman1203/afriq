@@ -227,20 +227,47 @@ export const WAYS: Way[] = [
   { key: "donate", title: "Donate", img: "clean-water.jpg", pos: "50% 40%", text: "Every contribution helps vulnerable families recover and rebuild.", heading: "Donations", body: "Verified donation details will be published here once approved by AHDAI. In the meantime, please contact us to discuss how you can give.", cta: "Contact us to give", ctaHref: "/contact" },
 ];
 
-export type Field = { key: string; label: string; type: string; required: boolean; placeholder: string };
+export type VField = {
+  key: string;
+  label: string;
+  type: "text" | "email" | "tel" | "select" | "chips" | "textarea";
+  required?: boolean;
+  placeholder?: string;
+  options?: string[];
+  wide?: boolean;
+};
 
-export const VOLUNTEER_STEPS: Field[][] = [
-  [
-    { key: "name", label: "Full name", type: "text", required: true, placeholder: "" },
-    { key: "email", label: "Email", type: "email", required: true, placeholder: "" },
-    { key: "phone", label: "Phone number", type: "tel", required: true, placeholder: "+234" },
-  ],
-  [
-    { key: "location", label: "Location", type: "text", required: false, placeholder: "City, State" },
-    { key: "skills", label: "Skills / area of interest", type: "text", required: false, placeholder: "e.g. Nutrition, logistics" },
-    { key: "availability", label: "Availability", type: "text", required: false, placeholder: "e.g. Weekends" },
-  ],
-  [{ key: "experience", label: "Relevant experience", type: "text", required: false, placeholder: "Briefly describe any related work" }],
+export const VOLUNTEER_STEPS: { title: string; sub: string; fields: VField[] }[] = [
+  {
+    title: "About you",
+    sub: "Tell us who you are so our team can reach you.",
+    fields: [
+      { key: "name", label: "Full name", type: "text", required: true, placeholder: "e.g. Amina Bello", wide: true },
+      { key: "email", label: "Email address", type: "email", required: true, placeholder: "you@example.com" },
+      { key: "phone", label: "Phone number", type: "tel", required: true, placeholder: "+234 …" },
+      { key: "location", label: "Where are you based?", type: "text", placeholder: "City, State", wide: true },
+    ],
+  },
+  {
+    title: "How you can help",
+    sub: "Choose the areas where your skills fit best. Pick as many as you like.",
+    fields: [
+      {
+        key: "interests",
+        label: "Areas of interest",
+        type: "chips",
+        wide: true,
+        options: ["Health", "Nutrition", "WASH", "Child protection", "Education", "Livelihoods", "Logistics", "Communications", "Administration"],
+      },
+      { key: "availability", label: "Availability", type: "select", required: true, options: ["Weekdays", "Weekends", "Full-time", "Flexible"] },
+      { key: "mode", label: "How would you like to help?", type: "select", required: true, options: ["In the field", "Remotely", "Either"] },
+    ],
+  },
+  {
+    title: "Review & submit",
+    sub: "Add anything relevant, then check your details before sending.",
+    fields: [{ key: "experience", label: "Relevant experience", type: "textarea", placeholder: "Briefly describe any related work, studies or skills (optional)", wide: true }],
+  },
 ];
 
 export const CONTACTS = [
