@@ -1,9 +1,65 @@
-export const SLIDES = [
-  { img: "field/team-group.jpg", alt: "AHDAI staff and community volunteers standing together after a clean-up exercise", label: "Our team & volunteers", pos: "50% 62%" },
-  { img: "field/cleanup-sweeping.jpg", alt: "Women in orange vests sweeping waste from open ground", label: "Community clean-up", pos: "50% 60%" },
-  { img: "children/nursery-classroom.jpg", alt: "Young pupils in a nursery classroom in Yobe State", label: "Education for every child", pos: "50% 45%" },
-  { img: "children/children-playing.jpg", alt: "Children playing together under trees in Potiskum, Yobe State", label: "Communities we stand with", pos: "50% 60%" },
-  { img: "children/children-yellow.jpg", alt: "Children in matching yellow outfits playing outdoors in Yobe State", label: "Child protection", pos: "50% 40%" },
+export type Slide = {
+  img: string;
+  alt: string;
+  pos: string;
+  tag: string;
+  title: [string, string, string];
+  text: string;
+  cta: { label: string; href: string };
+  stat: { big: string; label: string };
+};
+
+export const SLIDES: Slide[] = [
+  {
+    img: "field/team-group.jpg",
+    alt: "AHDAI staff and community volunteers standing together after a clean-up exercise",
+    pos: "50% 62%",
+    tag: "Humanitarian aid & development · Since 2025",
+    title: ["Life-saving aid now.", "Resilience", " that lasts."],
+    text: "Emergency assistance and long-term development for vulnerable people affected by conflict and natural disasters across Northern Nigeria.",
+    cta: { label: "Our programmes", href: "/programmes" },
+    stat: { big: "8", label: "States served" },
+  },
+  {
+    img: "field/cleanup-sweeping.jpg",
+    alt: "Women in orange vests sweeping waste from open ground",
+    pos: "50% 60%",
+    tag: "WASH · Environmental health",
+    title: ["Clean communities,", "healthier", " lives."],
+    text: "Community clean-ups and hygiene activities keep shared spaces safe and reduce environmental health risks.",
+    cta: { label: "WASH programme", href: "/programmes/wash" },
+    stat: { big: "100%", label: "Woman-led" },
+  },
+  {
+    img: "children/nursery-classroom.jpg",
+    alt: "Young pupils in a nursery classroom in Yobe State",
+    pos: "50% 45%",
+    tag: "Education",
+    title: ["Every child deserves", "to learn,", " always."],
+    text: "Safe learning spaces, supported educators and school materials that keep children learning through crisis and displacement.",
+    cta: { label: "Education programme", href: "/programmes/education" },
+    stat: { big: "6", label: "Programme sectors" },
+  },
+  {
+    img: "children/children-playing.jpg",
+    alt: "Children playing together under trees in Potiskum, Yobe State",
+    pos: "50% 60%",
+    tag: "Communities we stand with",
+    title: ["Standing with families", "through", " every crisis."],
+    text: "Health, nutrition, protection and livelihoods delivered side by side with the communities we serve.",
+    cta: { label: "Where we work", href: "/where-we-work" },
+    stat: { big: "3", label: "Regions of Nigeria" },
+  },
+  {
+    img: "children/children-yellow.jpg",
+    alt: "Children in matching yellow outfits playing outdoors in Yobe State",
+    pos: "50% 40%",
+    tag: "Child protection",
+    title: ["Safe children,", "stronger", " communities."],
+    text: "Prevention, case support and community advocacy that protect children from harm and keep families together.",
+    cta: { label: "Child protection", href: "/programmes/child-protection" },
+    stat: { big: "2025", label: "Founded in Maiduguri" },
+  },
 ];
 
 export const FIELD_PHOTOS = [
@@ -195,11 +251,57 @@ export const CONTACTS = [
 
 export const TOPICS = ["General", "Partnership", "Sponsorship", "In-kind support", "Media"];
 
-export const NAV_LINKS = [
-  { label: "About", href: "/about" },
-  { label: "Programmes", href: "/programmes" },
-  { label: "Where we work", href: "/where-we-work" },
-  { label: "Contact", href: "/contact" },
+export type NavChild = { label: string; href: string; desc?: string };
+export type NavItem = { label: string; href?: string; children?: NavChild[] };
+
+// Main menu, modelled on a humanitarian-NGO structure: every item opens its own page.
+export const NAV_MENU: NavItem[] = [
+  { label: "Home", href: "/" },
+  {
+    label: "Who We Are",
+    children: [
+      { label: "About Us", href: "/about", desc: "Our story, approach and who we serve" },
+      { label: "Mission & Vision", href: "/about/mission-vision", desc: "What we stand for and where we are headed" },
+      { label: "Our Team", href: "/team", desc: "The people leading AHDAI" },
+    ],
+  },
+  {
+    label: "What We Do",
+    children: [
+      { label: "All Programmes", href: "/programmes", desc: "Six integrated sectors" },
+      { label: "Health", href: "/programmes/health" },
+      { label: "Nutrition", href: "/programmes/nutrition" },
+      { label: "WASH", href: "/programmes/wash" },
+      { label: "Protection", href: "/programmes/child-protection" },
+      { label: "Food Security & Livelihoods", href: "/programmes/food-security-livelihoods" },
+      { label: "Education", href: "/programmes/education" },
+    ],
+  },
+  {
+    label: "Our Highlight",
+    children: [
+      { label: "News & Stories", href: "/news", desc: "Updates from the field" },
+      { label: "Gallery", href: "/gallery", desc: "Photos from our work" },
+      { label: "Events", href: "/events", desc: "What is coming up" },
+      { label: "Publications", href: "/publications", desc: "Reports and policies" },
+      { label: "Our Impact", href: "/impact", desc: "Where and how we work" },
+    ],
+  },
+  {
+    label: "Reach Us",
+    children: [
+      { label: "Contact Us", href: "/contact", desc: "Phone, email and the head office" },
+      { label: "Where We Work", href: "/where-we-work", desc: "The states we serve" },
+      { label: "Our Office Location", href: "/contact#office", desc: "Maiduguri, Borno State" },
+    ],
+  },
+  {
+    label: "Join Us",
+    children: [
+      { label: "Volunteer & Partner", href: "/get-involved", desc: "Give your time or expertise" },
+      { label: "Careers", href: "/careers", desc: "Work with AHDAI" },
+    ],
+  },
 ];
 
 export const FOOTER_LINKS = [

@@ -1,23 +1,17 @@
-import Contact from "@/components/Contact";
-import GetInvolved from "@/components/GetInvolved";
 import Hero from "@/components/Hero";
-import Programmes from "@/components/Programmes";
-import WhereWeWork from "@/components/WhereWeWork";
-import { AboutIntro, CoreValues, Facts, FieldGallery, Leadership } from "@/components/sections";
+import { GalleryStrip, GiveBand, ProgrammesHome, ReachBand, WaysHome } from "@/components/home";
+import { AboutIntro } from "@/components/sections";
 
 export default function Home() {
   return (
     <>
       <Hero />
-      <Facts />
+      <ProgrammesHome />
       <AboutIntro withLink />
-      <Programmes />
-      <WhereWeWork />
-      <FieldGallery />
-      <CoreValues />
-      <Leadership />
-      <GetInvolved />
-      <Contact />
+      <ReachBand />
+      <WaysHome />
+      <GalleryStrip />
+      <GiveBand />
     </>
   );
 }

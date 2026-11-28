@@ -1,7 +1,10 @@
 import Link from "next/link";
-import { FOOTER_LINKS, NAV_LINKS, ORG } from "@/lib/data";
+import { FOOTER_LINKS, NAV_MENU, ORG } from "@/lib/data";
 
 export default function SiteFooter() {
+  const groups = NAV_MENU.filter((m) => m.children && m.label !== "What We Do");
+  const programmes = NAV_MENU.find((m) => m.label === "What We Do")?.children ?? [];
+
   return (
     <footer className="footer">
       <div className="wrap footer__inner">
@@ -9,22 +12,34 @@ export default function SiteFooter() {
           <div className="footer__org">
             <span className="footer__org-name">{ORG.name}</span>
             <span className="footer__reg">Reg. {ORG.reg} · Neutral · Nonpartisan · Woman-led</span>
+            <address className="footer__addr">
+              {ORG.address}
+              <br />
+              <a href={ORG.phone.href}>{ORG.phone.label}</a> · <a href={ORG.email.href}>{ORG.email.label}</a>
+            </address>
+            <Link href="/donate" className="nav__cta footer__donate">
+              ♥ Donate now
+            </Link>
           </div>
           <div className="footer__cols">
             <div className="footer__links">
-              {[...NAV_LINKS, { label: "Get involved", href: "/get-involved" }].map((l) => (
+              <span className="footer__heading">What we do</span>
+              {programmes.map((l) => (
                 <Link key={l.href} href={l.href}>
                   {l.label}
                 </Link>
               ))}
             </div>
-            <div className="footer__links">
-              {FOOTER_LINKS.map((l) => (
-                <Link key={l.href} href={l.href}>
-                  {l.label}
-                </Link>
-              ))}
-            </div>
+            {groups.map((g) => (
+              <div key={g.label} className="footer__links">
+                <span className="footer__heading">{g.label}</span>
+                {g.children!.map((l) => (
+                  <Link key={l.href} href={l.href}>
+                    {l.label}
+                  </Link>
+                ))}
+              </div>
+            ))}
           </div>
         </div>
         <div className="footer__word" aria-hidden="true">
@@ -42,7 +57,13 @@ export default function SiteFooter() {
             </a>{" "}
             (CC BY 4.0)
           </span>
-          <span>Building Resilience community, Transforming Lives…</span>
+          <span className="footer__legal">
+            {FOOTER_LINKS.map((l) => (
+              <Link key={l.href} href={l.href}>
+                {l.label}
+              </Link>
+            ))}
+          </span>
         </div>
       </div>
     </footer>

@@ -34,7 +34,7 @@ export default function Contact() {
           <h2 className="h-big">
             Let&apos;s <span className="serif-it">talk.</span>
           </h2>
-          <p className="contact__addr">
+          <p id="office" className="contact__addr" style={{ scrollMarginTop: "100px" }}>
             No. A18 Kashim Shetima Plaza, Bama Road, opposite UNIMAID Gate 2, Maiduguri, Borno State, Nigeria.
           </p>
           <div className="contact-list">

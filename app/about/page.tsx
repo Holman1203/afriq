@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
-import { AboutIntro, CtaBand, Facts, FieldGallery, Leadership } from "@/components/sections";
-import { PROGRAMMES, VALUE_DETAILS } from "@/lib/data";
+import { AboutIntro, CtaBand, Facts } from "@/components/sections";
+import { PROGRAMMES } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "About us",
@@ -61,29 +61,6 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
-
-      <section>
-        <div className="wrap section-pad stack-48">
-          <div className="stack-16">
-            <span className="eyebrow">Core values</span>
-            <h2 className="h-big">
-              What <span className="serif-it">guides</span> us.
-            </h2>
-          </div>
-          <div className="values-list">
-            {VALUE_DETAILS.map((v) => (
-              <div key={v.name} className="value-row">
-                <span className="value-row__name">{v.name}</span>
-                <p>{v.text}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <FieldGallery />
-
-      <Leadership />
 
       <section>
         <div className="wrap section-pad stack-48">
