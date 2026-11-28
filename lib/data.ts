@@ -2,7 +2,7 @@ export const SLIDES = [
   { img: "field/team-group.jpg", alt: "AHDAI staff and community volunteers standing together after a clean-up exercise", label: "Our team & volunteers", pos: "50% 62%" },
   { img: "field/cleanup-sweeping.jpg", alt: "Women in orange vests sweeping waste from open ground", label: "Community clean-up", pos: "50% 60%" },
   { img: "children-smiles.jpg", alt: "Smiling children waving", label: "Communities we stand with", pos: "50% 35%" },
-  { img: "field/volunteers-team.jpg", alt: "AHDAI volunteers in high-visibility vests clearing a waste site", label: "Environmental health in action", pos: "50% 45%" },
+  { img: "women-community.jpg", alt: "Women and children from a community raising their hands and smiling", label: "Community health & resilience", pos: "50% 40%" },
   { img: "clean-water.jpg", alt: "Child drinking from a tap at sunset", label: "WASH — safe water", pos: "50% 40%" },
   { img: "children-hands.jpg", alt: "Children joining hands", label: "Child protection", pos: "50% 30%" },
 ];

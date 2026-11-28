@@ -24,21 +24,14 @@ export function AboutIntro({ withLink = false }: { withLink?: boolean }) {
   return (
     <section id="about">
       <div className="wrap section-pad about__inner">
-        <h2 className="about__title">
-          Emergency assistance{" "}
-          <span className="inline-pic">
-            <img src="/assets/clean-water.jpg" alt="" />
-          </span>{" "}
-          and long-term development{" "}
-          <span className="inline-pic">
-            <img src="/assets/tree-planting.jpg" alt="" />
-          </span>{" "}
-          for people affected by <span className="serif-it">conflict and natural disasters.</span>
-        </h2>
-        <div className="about__grid">
-          <div className="about__who">
+        <div className="about__split">
+          <div className="about__text">
             <span className="eyebrow">Who we are</span>
-            <p>
+            <h2 className="about__title">
+              Emergency assistance and long-term development for people affected by{" "}
+              <span className="serif-it">conflict and natural disasters.</span>
+            </h2>
+            <p className="about__lead">
               AHDAI is a woman-led national NGO founded in 2025 and based in Maiduguri, Borno State. It combines emergency
               assistance with longer-term resilience and development programmes for vulnerable people affected by conflict and
               natural disasters, working with a stated commitment to neutrality and nonpartisanship.
@@ -49,6 +42,16 @@ export function AboutIntro({ withLink = false }: { withLink?: boolean }) {
               </Link>
             )}
           </div>
+          <div className="about__photos" aria-hidden="true">
+            <img className="about__photo about__photo--a" src="/assets/clean-water.jpg" alt="" />
+            <img className="about__photo about__photo--b" src="/assets/tree-planting.jpg" alt="" />
+            <div className="about__badge">
+              <strong>2025</strong>
+              <span>Founded in Maiduguri, Borno State</span>
+            </div>
+          </div>
+        </div>
+        <div className="about__cards">
           <div className="mv-card mv-card--mission">
             <span className="mv-card__title">Mission</span>
             <p>
