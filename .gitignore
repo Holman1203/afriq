@@ -1,0 +1,9 @@
+node_modules
+.next
+next-env.d.ts
+*.tsbuildinfo
+.env*
+.claude/
+
+# Unrelated client document kept locally
+dgcl-proposal/
