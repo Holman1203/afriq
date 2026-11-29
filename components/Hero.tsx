@@ -119,7 +119,7 @@ export default function Hero() {
         ))}
       </ol>
 
-      <a href="#programmes-home" className="hero__scroll" aria-label="Scroll to content">
+      <a href="#reach" className="hero__scroll" aria-label="Scroll to content">
         <span>Scroll</span>
         <i />
       </a>

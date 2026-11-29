@@ -3,7 +3,7 @@
 /* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { FACTS, FIELD_PHOTOS, PROGRAMMES, WAYS } from "@/lib/data";
+import { FACTS, FIELD_PHOTOS, WAYS } from "@/lib/data";
 
 /* ---------- reveal on scroll ---------- */
 export function Reveal({ children, className = "", delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
@@ -28,68 +28,6 @@ export function Reveal({ children, className = "", delay = 0 }: { children: Reac
     <div ref={ref} className={`reveal ${shown ? "reveal--in" : ""} ${className}`} style={{ transitionDelay: `${delay}ms` }}>
       {children}
     </div>
-  );
-}
-
-/* ---------- programme explorer ---------- */
-export function ProgrammesHome() {
-  const [i, setI] = useState(0);
-  return (
-    <section id="programmes-home" className="phome">
-      <div className="wrap section-pad stack-48">
-        <div className="phome__head">
-          <div className="stack-16">
-            <span className="eyebrow">What we do</span>
-            <h2 className="h-big">
-              Six programmes. <span className="serif-it">One mission.</span>
-            </h2>
-          </div>
-          <div className="phome__side">
-            <p>Integrated humanitarian and development support, from life-saving care today to lasting resilience tomorrow.</p>
-            <Link href="/programmes" className="text-link">
-              View all programmes →
-            </Link>
-          </div>
-        </div>
-
-        <div className="pacc" role="tablist" aria-label="Programmes">
-          {PROGRAMMES.map((p, n) => {
-            const on = n === i;
-            return (
-              <article
-                key={p.slug}
-                className={on ? "pacc__item pacc__item--on" : "pacc__item"}
-                role="tab"
-                tabIndex={0}
-                aria-selected={on}
-                onMouseEnter={() => setI(n)}
-                onFocus={() => setI(n)}
-                onClick={() => setI(n)}
-              >
-                <img src={`/assets/${p.img}`} alt="" style={{ objectPosition: p.pos }} loading="lazy" />
-                <span className="pacc__shade" />
-                <span className="pacc__num">{String(n + 1).padStart(2, "0")}</span>
-                <span className="pacc__rail" aria-hidden="true">
-                  {p.name}
-                </span>
-                <div className="pacc__body">
-                  <h3 className="pacc__name">{p.name}</h3>
-                  <p className="pacc__lede">{p.lede}</p>
-                  <ul className="pacc__chips">
-                    {p.items.slice(0, 3).map((it) => (
-                      <li key={it}>{it}</li>
-                    ))}
-                  </ul>
-                  <Link href={`/programmes/${p.slug}`} className="pacc__more" tabIndex={on ? 0 : -1}>
-                    Explore {p.name} <span aria-hidden="true">→</span>
-                  </Link>
-                </div>
-              </article>
-            );
-          })}
-        </div>
-      </div>
-    </section>
   );
 }
 
@@ -134,7 +72,7 @@ function CountUp({ value }: { value: string }) {
 
 export function ReachBand() {
   return (
-    <section className="reach">
+    <section id="reach" className="reach">
       <div className="wrap section-pad reach__inner">
         <Reveal className="reach__quote">
           <span className="eyebrow eyebrow--amber">Our reach</span>
