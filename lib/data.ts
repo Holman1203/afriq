@@ -224,7 +224,7 @@ export const WAYS: Way[] = [
   { key: "partner", title: "Partner", img: "women-community.jpg", pos: "50% 40%", text: "Collaborate on programmes as a government, institutional, NGO or community partner.", heading: "Partner with AHDAI", body: "We work with government agencies, international institutions, NGOs and community-based organisations to deliver integrated humanitarian and development programmes.", cta: "Email our programme team", ctaHref: "mailto:head.program@afriqhdai.org" },
   { key: "sponsor", title: "Sponsor a programme", img: "children/nursery-classroom.jpg", pos: "50% 55%", text: "Fund a specific sector or activity.", heading: "Sponsor a programme", body: "Support a specific sector such as Health, Nutrition, WASH, Child Protection, Education or Food Security & Livelihoods.", cta: "Discuss sponsorship", ctaHref: "mailto:head.program@afriqhdai.org" },
   { key: "inkind", title: "Technical & in-kind", img: "tree-planting.jpg", pos: "50% 45%", text: "Provide expertise, supplies or services.", heading: "Technical & in-kind support", body: "Share expertise, equipment, supplies or services that strengthen our work in the field.", cta: "Offer support", ctaHref: "mailto:afriqhumanitarian@gmail.com" },
-  { key: "donate", title: "Donate", img: "clean-water.jpg", pos: "50% 40%", text: "Every contribution helps vulnerable families recover and rebuild.", heading: "Donations", body: "Verified donation details will be published here once approved by AHDAI. In the meantime, please contact us to discuss how you can give.", cta: "Contact us to give", ctaHref: "/contact" },
+  { key: "donate", title: "Donate", img: "clean-water.jpg", pos: "50% 40%", text: "Every contribution helps vulnerable families recover and rebuild.", heading: "Donations", body: "Give by bank transfer to AHDAI's Polaris Bank account. Every contribution supports families recovering from conflict and natural disasters.", cta: "See bank details", ctaHref: "/donate" },
 ];
 
 export type VField = {
@@ -350,6 +350,12 @@ export const REGION_DETAILS: { key: RegionKey; name: string; states: string[]; i
   { key: "NW", name: "North-West", states: ["Zamfara", "Katsina", "Sokoto"], img: "tree-planting.jpg", pos: "50% 45%" },
   { key: "NC", name: "North-Central", states: ["Benue", "Plateau (Jos)"], img: "children/nursery-classroom.jpg", pos: "50% 55%" },
 ];
+
+export const BANK = {
+  bank: "Polaris Bank",
+  accountName: "Afriq Humanitarian and Development Aid Initiative",
+  accountNumber: "4092373753",
+};
 
 export const ORG = {
   name: "AFRIQ Humanitarian and Development Aid Initiative",

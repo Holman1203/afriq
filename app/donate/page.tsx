@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import BankDetails from "@/components/BankDetails";
 import PageHero from "@/components/PageHero";
 import { ORG, PROGRAMMES } from "@/lib/data";
 
@@ -28,16 +29,20 @@ export default function DonatePage() {
           <div className="detail">
             <div className="detail__main">
               <p className="detail__intro">
-                Verified donation details will be published here once approved by AHDAI. In the meantime, please contact us and we will
-                guide you on how to give.
+                Give by bank transfer. Your gift supports health, nutrition, safe water, protection, education and livelihoods for
+                families affected by conflict and natural disasters.
               </p>
-              <div className="hero__actions" style={{ animation: "none" }}>
-                <a href={ORG.programmesEmail.href} className="btn-dark">
-                  Email {ORG.programmesEmail.label}
-                </a>
-                <a href={ORG.phone.href} className="btn-outline">
-                  Call {ORG.phone.label}
-                </a>
+              <BankDetails />
+              <div className="stack-16">
+                <span className="eyebrow">Questions about giving?</span>
+                <div className="hero__actions" style={{ animation: "none" }}>
+                  <a href={ORG.programmesEmail.href} className="btn-dark">
+                    Email {ORG.programmesEmail.label}
+                  </a>
+                  <a href={ORG.phone.href} className="btn-outline">
+                    Call {ORG.phone.label}
+                  </a>
+                </div>
               </div>
             </div>
             <aside className="detail__side">
